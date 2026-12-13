@@ -12,10 +12,13 @@ const COOKIE = 'cn_sess';
 const STATE_COOKIE = 'cn_oauth';
 const MAX_AGE = 180 * 24 * 3600; // seconds
 
+// a value pasted into the host's settings with a stray space or line break would make the provider reject it
+const env = (k) => (process.env[k] || '').trim();
+
 const PROVIDERS = {
   discord: {
-    id: process.env.DISCORD_CLIENT_ID,
-    secret: process.env.DISCORD_CLIENT_SECRET,
+    id: env('DISCORD_CLIENT_ID'),
+    secret: env('DISCORD_CLIENT_SECRET'),
     authorize: 'https://discord.com/oauth2/authorize',
     token: 'https://discord.com/api/oauth2/token',
     scope: 'identify',
@@ -28,8 +31,8 @@ const PROVIDERS = {
     },
   },
   google: {
-    id: process.env.GOOGLE_CLIENT_ID,
-    secret: process.env.GOOGLE_CLIENT_SECRET,
+    id: env('GOOGLE_CLIENT_ID'),
+    secret: env('GOOGLE_CLIENT_SECRET'),
     authorize: 'https://accounts.google.com/o/oauth2/v2/auth',
     token: 'https://oauth2.googleapis.com/token',
     scope: 'openid profile',
@@ -137,7 +140,11 @@ export function mountAccounts(app, store) {
           redirect_uri: `${base(req)}/auth/${p}/callback`,
         }),
       });
-      if (!r.ok) throw new Error(`token request answered ${r.status}`);
+      if (!r.ok) {
+        // the provider says why (invalid_client: wrong id or secret; invalid_grant: bad redirect or code); it never echoes the secret
+        const why = (await r.text().catch(() => '')).slice(0, 200);
+        throw new Error(`token request answered ${r.status} ${why}`);
+      }
       const { access_token } = await r.json();
       const prof = await PROVIDERS[p].profile(access_token);
       const user = { uid: prof.uid, name: cleanName(prof.name), pic: cleanPic(prof.pic) };
