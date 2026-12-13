@@ -49,6 +49,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3
 .jk::after{content:'JOKER';position:absolute;left:6%;top:8%;writing-mode:vertical-rl;font-size:.32em;letter-spacing:.08em;color:var(--c)}
 .soon{position:absolute;top:12px;right:12px;font:400 .95rem var(--disp);padding:4px 10px;border-radius:999px;background:#7a4ad8;color:#fff;rotate:6deg;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .game.shake{animation:wiggle .45s}
+.legal{text-align:center;margin:18px 0 4px;font-size:.85rem;color:#ffd9c9}.legal a{color:#ffd9c9}.legal a:hover{color:#fff}
 /* Lasha Night menu: the room panel with the leaderboard beside it */
 .homegrid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;width:min(100%,900px);margin:0 auto}
 .homegrid>.panel{margin:0;flex:1 1 300px;max-width:430px}.homegrid>.lb{max-width:380px}
@@ -819,7 +820,7 @@ function renderPicker(){
   <div class="games">
     <button class="game" id="g-card" aria-label="Play Lasha Night"><div class="art">${HOMEFAN.map((c,i)=>`<img alt="" src="${faceURL(c)}" style="--r:${(i-1.5)*13}deg;--x:${(i-1.5)*34}px">`).join('')}</div><h2>Lasha Night</h2></button>
     <button class="game" id="g-joker" aria-label="Joker, coming soon"><div class="art"><span class="jk" style="--r:-12deg;--x:-30px;--c:#e23b3b">★</span><span class="jk" style="--r:10deg;--x:30px;--c:#ffd24a">★</span></div><h2>Joker</h2></button>
-  </div>`;
+  </div><div class="legal"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>`;
   document.getElementById('g-card').onclick=()=>{homeView='card';renderHome()};
   const j=document.getElementById('g-joker');j.onclick=()=>{toast('Joker is coming soon');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake')};
 }

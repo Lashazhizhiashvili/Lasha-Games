@@ -2,7 +2,7 @@
 // A provider shows up on the site only when its client id and secret are set in the environment:
 //   DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 // SESSION_SECRET signs the cookie (without it a random one is made at start, so everyone is signed out on restart).
-// PUBLIC_URL (e.g. https://lasha-uno.onrender.com) builds the redirect address; without it the request's own host is used.
+// PUBLIC_URL (e.g. https://lashagames.onrender.com) builds the redirect address; without it the request's own host is used.
 import crypto from 'node:crypto';
 
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');

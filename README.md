@@ -2,7 +2,7 @@
 
 **A real-time multiplayer card game for friends, played on a 3D table right in the browser.**
 
-### ▶ Play it live: **[lasha-uno.onrender.com](https://lasha-uno.onrender.com)**
+### ▶ Play it live: **[lashagames.onrender.com](https://lashagames.onrender.com)**
 
 Create a room, send the 4-letter code or invite link to your friends, and play on any device: phone, tablet or computer. No sign-up and no install.
 
@@ -67,7 +67,7 @@ Players can sign in with Discord or Google. Every finished game counts for each 
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | From an app at discord.com/developers. Add the redirect `https://<your-site>/auth/discord/callback`. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From an OAuth client (Web application) in Google Cloud Console. Add the redirect `https://<your-site>/auth/google/callback`. |
 | `SESSION_SECRET` | Any long random string. It keeps players signed in across restarts. |
-| `PUBLIC_URL` | Optional, e.g. `https://lasha-uno.onrender.com`. Used to build the redirect addresses. |
+| `PUBLIC_URL` | Optional, e.g. `https://lashagames.onrender.com`. Used to build the redirect addresses. |
 | `DATABASE_URL` | Optional Postgres connection string. Without it, wins are saved to `server/data/leaderboard.json`. That's fine locally, but hosts like Render wipe that file on every deploy. |
 
 ## Credits
