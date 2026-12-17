@@ -28,8 +28,14 @@ function makeCode() {
   return code;
 }
 
+// 'acct' means the player's Discord or Google picture; it only ever comes from their signed account, never from what a client sends
+const picOf = (p) => (p && p.avatar === 'acct' && p.account && p.account.pic) || '';
+
 function withAvatars(room, v) {
-  v.players = v.players.map((x) => ({ ...x, avatar: (room.players.find((r) => r.id === x.id) || {}).avatar || '' }));
+  v.players = v.players.map((x) => {
+    const r = room.players.find((q) => q.id === x.id) || {};
+    return { ...x, avatar: r.avatar || '', pic: picOf(r) };
+  });
   return v;
 }
 
@@ -40,7 +46,7 @@ function broadcast(room) {
       code: room.code,
       hostId: room.hostId,
       youId: p.id,
-      lobby: room.players.map(({ id, name, avatar, connected }) => ({ id, name, avatar, connected })),
+      lobby: room.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, pic: picOf(p), connected: p.connected })),
       game: room.game ? withAvatars(room, G.viewFor(room.game, p.id)) : null,
     });
   }

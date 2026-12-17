@@ -25,7 +25,7 @@ const PROVIDERS = {
     async profile(token) {
       const u = await getJSON('https://discord.com/api/users/@me', token);
       const pic = u.avatar
-        ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`
+        ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`
         : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`;
       return { uid: 'discord:' + u.id, name: u.global_name || u.username, pic };
     },
@@ -91,7 +91,7 @@ export function mountAccounts(app, store) {
   app.get('/api/me', (req, res) => {
     res.set('Cache-Control', 'no-store');
     const u = userFromCookie(req.headers.cookie);
-    res.json({ user: u ? { name: u.name, pic: u.pic } : null, providers: { discord: enabled('discord'), google: enabled('google') } });
+    res.json({ user: u ? { name: u.name, pic: u.pic, via: u.uid.split(':')[0] } : null, providers: { discord: enabled('discord'), google: enabled('google') } });
   });
 
   app.get('/api/leaderboard', async (req, res) => {
