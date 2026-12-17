@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Joker · Lasha Night</title>
+<meta name="theme-color" content="#0d3b2a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* Built for phones: flat 2D, no blur or 3D, only transform/opacity animate. */
+:root{--felt:#0f5a3c;--felt2:#083323;--gold:#ffc933;--ink:#1d1230;--red:#d62b2b;--disp:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+ --cw:clamp(50px,15vw,74px);--ch:calc(var(--cw)*1.42)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{color:#fff;font:15px/1.35 'Trebuchet MS','Segoe UI',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 42%,var(--felt) 0,var(--felt2) 85%) fixed;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#kh{display:grid;grid-template-columns:repeat(3,1fr)}
+#app{height:100dvh;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;position:relative}
+h1{font:400 clamp(2.2rem,11vw,3.4rem)/1 var(--disp);text-align:center;margin:14px 0 6px;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.panel{background:rgba(0,0,0,.32);border-radius:18px;padding:18px;width:min(100%,430px);margin:10px auto}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:.9rem;opacity:.85}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:16px}
+.btn{font:400 1.15rem var(--disp);padding:11px 20px;border:0;border-radius:14px;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #a8791a;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a8791a}
+.btn.alt{background:#fff}.btn:disabled{opacity:.45;box-shadow:none}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;align-items:center}
+.back{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:5;font:400 .95rem var(--disp);padding:7px 13px;border:2px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.35);color:var(--gold);cursor:pointer}
+.hint{opacity:.75;font-size:.88rem;text-align:center;margin-top:8px}
+.code{display:flex;justify-content:center;gap:8px;margin:4px 0 12px}
+.code span{font:400 2.2rem/1 var(--disp);background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;min-width:44px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.seats4{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seats4 li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px;min-height:48px;font-weight:700;overflow:hidden}
+.seats4 li.empty{opacity:.4;font-weight:400;justify-content:center}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:#7a4ad8;display:grid;place-items:center;font:400 1.1rem var(--disp);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.seg{display:flex;background:rgba(0,0,0,.3);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;min-width:56px;font:400 1rem var(--disp);border:0;border-radius:9px;padding:9px 6px;background:transparent;color:#fff;cursor:pointer}
+.seg button.on{background:var(--gold);color:var(--ink)}
+.seg button:disabled{cursor:default}
+.seg small{display:block;font:12px 'Trebuchet MS',sans-serif;opacity:.8}
+
+/* the table */
+.top{display:flex;align-items:center;gap:6px;min-height:40px;padding-left:2px}
+.top .back{position:static}
+.info{flex:1;text-align:center;font:400 1rem var(--disp);line-height:1.1}
+.info small{display:block;font:12px 'Trebuchet MS',sans-serif;opacity:.8}
+.trumpbox{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);border-radius:10px;padding:3px 8px;font:400 1rem var(--disp)}
+.trumpbox b{font-size:1.5rem;line-height:1}
+.sheetbtn{font:400 .95rem var(--disp);padding:7px 11px;border:0;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.table{flex:1;position:relative;min-height:0}
+.opp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;width:92px;text-align:center}
+.opp.l{left:0;top:42%;transform:translateY(-50%)}.opp.t{left:50%;top:2px;transform:translateX(-50%)}.opp.r{right:0;top:42%;transform:translateY(-50%)}
+.opp .av,.mebar .av{width:44px;height:44px;border:3px solid transparent;transition:border-color .2s}
+.opp.on .av,.mebar.on .av{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,51,.3)}
+.opp .nm{font-weight:700;font-size:.82rem;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off .av{opacity:.4}
+.bt{font:400 .9rem var(--disp);background:rgba(0,0,0,.4);border-radius:8px;padding:1px 7px;white-space:nowrap}
+.bt.ok{background:#1f8a4c}.bt.over{background:#b3472a}
+.dl{font:400 .7rem var(--disp);background:var(--gold);color:var(--ink);border-radius:6px;padding:0 5px}
+.backs{display:flex;height:16px}.backs i{width:11px;height:16px;border-radius:2px;background:#7a1f1f;border:1px solid #fff;margin-left:-5px}.backs i:first-child{margin-left:0}
+.trick{position:absolute;left:50%;top:46%;width:0;height:0}
+.trick .card{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);transition:transform .22s ease-out,opacity .3s}
+.trick .p0{transform:translate(0,52%)}.trick .p1{transform:translate(-82%,4%) rotate(-7deg)}.trick .p2{transform:translate(0,-46%)}.trick .p3{transform:translate(82%,4%) rotate(7deg)}
+.trick.gone .card{opacity:0}
+.trick .win{box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+.tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font:400 .72rem var(--disp);background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.trumpcard{position:absolute;right:4px;bottom:4px;transform:scale(.62);transform-origin:right bottom;opacity:.9}
+.msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:400 1.1rem var(--disp);text-align:center;opacity:.9;pointer-events:none;width:70%}
+
+.mebar{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 4px;font-weight:700}
+.mebar .av{width:34px;height:34px;border-width:2px}
+.hand{position:relative;height:calc(var(--ch) + 18px);margin:0 auto;width:100%}
+.hand .card{position:absolute;bottom:0;transition:transform .15s ease-out}
+.hand .card.no{filter:brightness(.55)}
+.hand .card.sel{transform:translateY(-16px)}
+.hand.myturn .card.yes{transform:translateY(-6px)}
+.hand.myturn .card.yes.sel{transform:translateY(-18px)}
+
+/* cards, drawn with CSS */
+.card{width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.1);background:#fff;color:#111;box-shadow:0 3px 8px rgba(0,0,0,.35);border:1px solid #ccc;font-family:var(--disp)}
+.card.red{color:var(--red)}
+.card .c1{position:absolute;left:5%;top:3%;font-size:calc(var(--cw)*.3);line-height:.95;text-align:center}
+.card .c1 i{display:block;font-style:normal;font-size:.85em}
+.card .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cw)*.6);padding-top:12%}
+.card.jk{background:linear-gradient(160deg,#2a1450,#120720);color:var(--gold);border-color:var(--gold)}
+.card.jk .mid{font-size:calc(var(--cw)*.55);padding:0}
+.card.jk .c1{font-size:calc(var(--cw)*.17);letter-spacing:.5px;writing-mode:vertical-rl;top:6%}
+.card.jk.b .mid{color:#ff5a5a}
+.call{position:absolute;right:-4px;top:-8px;font:400 .75rem var(--disp);background:var(--gold);color:var(--ink);border-radius:6px;padding:0 5px;white-space:nowrap}
+
+/* bottom sheet for bids, trump, Joker */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#13261d;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.45);animation:up .18s ease-out;max-width:720px;margin:0 auto}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet.ask{position:absolute;bottom:4px;border-radius:16px;padding:10px;animation:fade .15s ease-out;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+@keyframes fade{from{opacity:0}}
+.ask .grid button{padding:9px 0}
+.sheet h3{margin:0 0 10px;font:400 1.2rem var(--disp);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button,.suits button{font:400 1.4rem var(--disp);border:0;border-radius:12px;padding:12px 0;background:#fff;color:var(--ink);cursor:pointer}
+.grid button:disabled{opacity:.25;text-decoration:line-through}
+.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.suits button{font-size:1.9rem;padding:8px 0}.suits .r{color:var(--red)}
+.sheet .sub{font:400 .95rem var(--disp);opacity:.85;margin:6px 0}
+.cancel{display:block;margin:10px auto 0;background:none;border:0;color:#fff;opacity:.7;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* score sheet */
+.over{position:fixed;inset:0;z-index:30;background:#06180f;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom))}
+.over h2{font:400 1.5rem var(--disp);text-align:center;margin:6px 0 10px;color:var(--gold)}
+.scroll{overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:5px 3px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+th{position:sticky;top:0;background:#0b2a1d;font:400 .85rem var(--disp);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td small{opacity:.6;display:block;font-size:.75rem}
+td.ok{color:#7ee2a2}td.bad{color:#ff8a7a}td.n{opacity:.6}
+tr.bonus td{color:var(--gold);font-weight:700}
+tr.tot td{font:400 1.05rem var(--disp);border-top:2px solid rgba(255,255,255,.4)}
+.toast{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;background:#fff;color:var(--ink);font:400 1rem var(--disp);padding:9px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:90vw;text-align:center;animation:tin .2s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
+.rot{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ :root{--cw:clamp(44px,7.2vw,64px)}
+ .opp.l,.opp.r{top:50%}
+ .trick{top:50%}
+ /* short screen: the top player moves beside the trick instead of above it */
+ .opp.t{left:calc(50% - var(--cw)*2.6);top:2px;transform:translateX(-100%);flex-direction:row;flex-wrap:wrap;width:150px;justify-content:center}
+ .trick .card{scale:.82}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const tabStore={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}}};
+const rid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+let pid=tabStore.get('pid');if(!pid){pid=rid();tabStore.set('pid',pid)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().slice(0,4);
+const me=()=>({pid,name:store.get('name'),avatar:store.get('avatar')||''});
+const socket=io('/joker');
+let state=null,toastT=0,sheetOpen=null,selected=null,showSheet=false,flash=null,lastSheetLen=-1,lastSeenTrick=null;
+
+const SUIT={S:'♠',H:'♥',D:'♦',C:'♣'},SUITNAME={S:'spades',H:'hearts',D:'diamonds',C:'clubs'},RED=s=>s==='H'||s==='D';
+const RANK=r=>({11:'J',12:'Q',13:'K',14:'A'}[r]||String(r));
+const KH=[100,200,300,400,500,1000];
+
+function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.append(el)}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600)}
+const av=p=>`<span class="av">${p&&p.pic?`<img alt="" src="${esc(p.pic)}" referrerpolicy="no-referrer">`:esc(((p&&p.name)||'?')[0].toUpperCase())}</span>`;
+function cardHTML(c,cls='',extra=''){
+  if(c.joker)return `<div class="card jk ${c.id==='J2'?'b':''} ${cls}" data-id="${c.id}" ${extra}><span class="c1">JOKER</span><span class="mid">★</span></div>`;
+  return `<div class="card ${RED(c.suit)?'red':''} ${cls}" data-id="${c.id}" ${extra}><span class="c1">${RANK(c.rank)}<i>${SUIT[c.suit]}</i></span><span class="mid">${SUIT[c.suit]}</span></div>`}
+
+socket.on('connect',()=>{const code=tabStore.get('room'),m=me();if(code&&m.name)socket.emit('join',{code,...m})});
+socket.on('state',s=>{const was=state;state=s;tabStore.set('room',s.code);
+  if(s.game){
+    const g=s.game;
+    // the final trick of each trick-round stays on the table for a moment
+    const lt=g.lastTrick,key=lt?lt.dealNo+'-'+lt.n:'';
+    if(key&&key!==lastSeenTrick&&lastSeenTrick!==null){flash={until:Date.now()+1300,trick:lt};setTimeout(render,1350)}
+    lastSeenTrick=key;
+    if(lastSheetLen>=0&&g.sheet.length>lastSheetLen){const r=g.sheet[g.sheet.length-1],i=g.me,p=r.pts[i];toast(`Deal over: you bid ${r.bids[i]}, took ${r.took[i]} · ${p>0?'+':''}${p}`)}
+    lastSheetLen=g.sheet.length;
+    if(!was||!was.game||was.game.status!==g.status||(was.game.phase!==g.phase))selected=null;
+  }else{lastSheetLen=-1}
+  render()});
+socket.on('error-msg',m=>toast(m));
+socket.on('room-missing',()=>{tabStore.set('room',null);state=null;toast('That room is gone');render()});
+socket.on('left',()=>{tabStore.set('room',null);state=null;render()});
+
+function render(){
+  if(!state)return renderHome();
+  if(!state.game||state.game.status==='abandoned')return renderLobby();
+  renderGame()}
+
+function renderHome(){
+  app.innerHTML=`<a class="back" href="/">← All games</a><h1 style="margin-top:56px">Joker</h1>
+  <div class="panel">
+    <label for="name">Your name</label><input id="name" maxlength="16" value="${esc(store.get('name')||'')}" autocomplete="nickname">
+    <div style="margin-top:16px"><button class="btn wide" id="create">Create a room</button></div>
+    <label for="code">Or join a friend's room</label>
+    <div class="row"><input id="code" maxlength="4" value="${esc(urlRoom)}" style="text-transform:uppercase" autocomplete="off" placeholder="ABCD"><button class="btn alt" id="join">Join</button></div>
+    <div class="hint">Joker is for exactly 4 players.</div>
+  </div>`;
+  const name=()=>{const v=document.getElementById('name').value.trim();if(!v){toast('Enter your name first');return null}store.set('name',v);return v};
+  document.getElementById('create').onclick=()=>{if(name())socket.emit('create',me())};
+  document.getElementById('join').onclick=()=>{const c=document.getElementById('code').value.trim().toUpperCase();if(name()&&c)socket.emit('join',{code:c,...me()})};
+}
+
+function renderLobby(){
+  const s=state,host=s.hostId===s.youId,st=s.settings,g=s.game;
+  const n=s.lobby.filter(p=>p.connected).length;
+  const slots=[0,1,2,3].map(i=>{const p=s.lobby[i];return p?`<li class="${p.connected?'':'off'}">${av(p)}<span>${esc(p.name)}${p.id===s.hostId?' ★':''}${p.id===s.youId?' (you)':''}</span></li>`:'<li class="empty">Waiting…</li>'}).join('');
+  const dis=host?'':'disabled';
+  app.innerHTML=`<button class="back" id="leave">← Leave room</button><h1 style="margin-top:56px;font-size:2rem">Waiting for players</h1>
+  <div class="panel">
+    <div class="code">${[...s.code].map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+    <button class="btn alt wide" id="copy">Copy invite link</button>
+    <ul class="seats4">${slots}</ul>
+    <label>Game type</label>
+    <div class="seg" id="mode"><button data-v="standard" class="${st.mode==='standard'?'on':''}" ${dis}>Standard<small>1→8, 9s, 8→1, 9s</small></button><button data-v="nines" class="${st.mode==='nines'?'on':''}" ${dis}>Only 9s<small>16 deals of 9</small></button></div>
+    <label>Khishti (bid but took nothing)</label>
+    <div class="seg" id="kh">${KH.map(k=>`<button data-v="${k}" class="${st.khishti===k?'on':''}" ${dis}>−${k}</button>`).join('')}</div>
+    <div style="margin-top:16px">${host?`<button class="btn wide" id="start" ${n===4?'':'disabled'}>${n===4?'Deal the cards':`Need 4 players (${n}/4)`}</button>`:'<div class="hint">The host picks the rules and deals when 4 are in.</div>'}</div>
+    ${g&&g.status==='abandoned'?`<div class="hint">${esc(g.leftBy)} left, so the last game ended.</div>`:''}
+  </div>`;
+  document.getElementById('leave').onclick=()=>socket.emit('leave');
+  document.getElementById('copy').onclick=()=>{const u=location.origin+'/joker.html?room='+s.code;(navigator.share?navigator.share({title:'Play Joker',url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Link copied')))};
+  if(host){
+    document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>socket.emit('settings',{mode:b.dataset.v}));
+    document.querySelectorAll('#kh button').forEach(b=>b.onclick=()=>socket.emit('settings',{khishti:Number(b.dataset.v)}));
+    const st2=document.getElementById('start');if(st2)st2.onclick=()=>socket.emit('start');
+  }
+}
+
+/* seats relative to me: 0 = me (bottom), then the next three in play order: left, top, right */
+const rel=(g,seat)=>(seat-g.me+4)%4;
+function bt(g,i){const b=g.bids[i],t=g.took[i];if(b==null)return `<span class="bt">–</span>`;
+  const cls=g.phase==='play'?(t===b?'ok':t>b?'over':''):'';return `<span class="bt ${cls}">${t}/${b}</span>`}
+
+function renderGame(){
+  const s=state,g=s.game,pl=g.players,lob=id=>s.lobby.find(p=>p.id===id)||{};
+  if(g.status==='finished')return renderEnd();
+  const now=Date.now(),showFlash=flash&&now<flash.until;
+  const myTurn=g.turn===g.me&&!showFlash;
+  const opp=[1,2,3].map(k=>{const i=(g.me+k)%4,p=pl[i],L=lob(p.id);
+    return `<div class="opp ${['l','t','r'][k-1]} ${g.turn===i&&g.status==='playing'?'on':''} ${L.connected===false?'off':''}">${av({...p,pic:L.pic})}<span class="nm">${esc(p.name)}${g.dealer===i?' <span class="dl">D</span>':''}</span>${bt(g,i)}<span class="backs">${Array.from({length:Math.min(p.count,9)},()=>'<i></i>').join('')}</span></div>`}).join('');
+  const tr=showFlash?flash.trick.cards:g.trick,win=showFlash?flash.trick.winner:null;
+  const trick=tr.map(e=>{const call=e.card.joker?`<span class="call">${e.mode==='high'?'takes':'gives'}${e.suit?' '+SUIT[e.suit]:''}</span>`:'';
+    return cardHTML(e.card,`p${rel(g,e.seat)} ${win===e.seat?'win':''}`).replace(/<\/div>$/,call+'</div>')}).join('');
+  let msg='';
+  if(!tr.length){
+    const who=pl[g.turn]?(g.turn===g.me?'You':esc(pl[g.turn].name)):'';
+    msg=g.phase==='trump'?`${who} ${g.turn===g.me?'pick':'picks'} trump`:g.phase==='bid'?`${who} ${g.turn===g.me?'bid':'bids'}`:g.turn===g.me?'Your lead':`${who} leads`;
+  }
+  const trumpTxt=g.phase==='trump'?'?':g.trump?`<b style="color:${RED(g.trump)?'#ff6b6b':'#fff'}">${SUIT[g.trump]}</b>`:'No';
+  const set=setNo(g),total=g.deals.length;
+  const hand=g.hand,n=hand.length;
+  app.innerHTML=`<div class="top"><button class="back" id="leave">←</button>
+    <div class="info">Deal ${g.dealNo+1}/${total} · ${g.cards} card${g.cards>1?'s':''}<small>Set ${set+1} of 4 · khishti −${g.khishti}</small></div>
+    <span class="trumpbox">Trump ${trumpTxt}</span><button class="sheetbtn" id="sheet">Score</button></div>
+  <div class="table">${opp}<div class="trick">${trick}</div>${msg?`<div class="msg">${msg}</div>`:''}${g.trumpCard?`<div class="trumpcard">${cardHTML(g.trumpCard)}</div>`:''}</div>
+  <div class="mebar ${myTurn&&g.status==='playing'?'on':''}">${av({name:pl[g.me].name,pic:lob(s.youId).pic})}<span>${esc(pl[g.me].name)}${g.dealer===g.me?' <span class="dl">D</span>':''}</span>${bt(g,g.me)}<span style="opacity:.7;font-size:.85rem">· ${totalOf(g,g.me)} pts</span></div>
+  <div class="hand ${myTurn&&g.phase==='play'?'myturn':''}" id="hand"></div>`;
+  layoutHand(hand,myTurn&&g.phase==='play'?g.legal:null);
+  document.getElementById('leave').onclick=()=>{if(confirm('Leave the game? It ends for everyone.'))socket.emit('leave')};
+  document.getElementById('sheet').onclick=()=>{showSheet=true;renderSheet()};
+  closeSheet();
+  if(g.turn===g.me&&!showFlash){
+    if(g.phase==='trump')openTrump();
+    else if(g.phase==='bid')openBid(g);
+  }
+  if(showSheet)renderSheet();
+}
+const totalOf=(g,i)=>g.totals[i];
+function setNo(g){let e=0;for(let s=0;s<g.sets.length;s++){e+=g.sets[s];if(g.dealNo<e)return s}return g.sets.length-1}
+
+function layoutHand(hand,legal){
+  const el=document.getElementById('hand'),W=el.clientWidth;
+  const cwpx=probeCw();const n=hand.length;if(!n)return;
+  const step=n>1?Math.min(cwpx+6,(W-cwpx)/(n-1)):0,startX=(W-(step*(n-1)+cwpx))/2;
+  el.innerHTML=hand.map((c,k)=>{const ok=!legal||legal.includes(c.id);
+    return cardHTML(c,`${legal?(ok?'yes':'no'):''} ${selected===c.id?'sel':''}`,`style="left:${startX+k*step}px;z-index:${k}"`)}).join('');
+  el.querySelectorAll('.card').forEach(d=>d.onclick=()=>tapCard(d.dataset.id));
+}
+let cwCache=0;function probeCw(){if(cwCache&&innerWidth===probeCw.w)return cwCache;const d=document.createElement('div');d.className='card';d.style.visibility='hidden';document.body.append(d);cwCache=d.offsetWidth;d.remove();probeCw.w=innerWidth;return cwCache}
+addEventListener('resize',()=>{cwCache=0;if(state&&state.game)render()});
+
+function tapCard(id){
+  const g=state.game;
+  if(g.phase!=='play'||g.turn!==g.me||(flash&&Date.now()<flash.until))return;
+  if(!g.legal.includes(id)){toast(hintFor(g));return}
+  // first tap lifts the card, second tap plays it
+  if(selected!==id){selected=id;layoutHand(g.hand,g.legal);return}
+  const c=g.hand.find(x=>x.id===id);
+  if(c.joker)return openJoker(g,id);
+  selected=null;socket.emit('play',{cardId:id});
+}
+function hintFor(g){const t=g.trick[0];if(!t)return'';const suit=t.card.joker?t.suit:t.card.suit;
+  const has=g.hand.some(c=>!c.joker&&c.suit===suit);
+  if(has&&t.card.joker&&t.mode==='high')return `The Joker wants your highest ${SUITNAME[suit]}`;
+  return has?`Follow ${SUITNAME[suit]}`:g.trump?`No ${SUITNAME[suit]}: play a trump`:''}
+
+function closeSheet(){document.querySelector('.sheet')?.remove();sheetOpen=null}
+/* bids and trump sit on the table above your hand, so you can see your cards while choosing; the Joker choice slides up from the bottom */
+function sheet(html,kind,onTable){closeSheet();const d=document.createElement('div');d.className=onTable?'sheet ask':'sheet';d.innerHTML=html;(onTable?document.querySelector('.table'):document.body).append(d);sheetOpen=kind;return d}
+function openBid(g){
+  const n=g.cards,f=g.forbidden,sum=g.bids.reduce((a,b)=>a+(b||0),0);
+  const d=sheet(`<h3>How many tricks will you take?</h3><div class="sub" style="text-align:center">Others bid ${sum} of ${n}${f!=null?` · as dealer you can't say ${f}`:''}</div>
+    <div class="grid">${Array.from({length:n+1},(_,k)=>`<button data-b="${k}" ${k===f?'disabled':''}>${k}</button>`).join('')}</div>`,'bid',true);
+  d.querySelectorAll('button[data-b]').forEach(b=>b.onclick=()=>{socket.emit('bid',{bid:Number(b.dataset.b)});closeSheet()});
+}
+function openTrump(){
+  const d=sheet(`<h3>Pick trump from your first 3 cards</h3><div class="suits">${['S','H','D','C'].map(s=>`<button data-s="${s}" class="${RED(s)?'r':''}">${SUIT[s]}</button>`).join('')}</div>
+    <button class="btn alt wide" data-s="">No trump</button>`,'trump',true);
+  d.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{socket.emit('trump',{suit:b.dataset.s||null});closeSheet()});
+}
+function openJoker(g,id){
+  const lead=!g.trick.length;
+  const suits=m=>`<div class="suits">${['S','H','D','C'].map(s=>`<button data-m="${m}" data-s="${s}" class="${RED(s)?'r':''}">${SUIT[s]}</button>`).join('')}</div>`;
+  const d=sheet(lead?`<h3>Lead the Joker</h3><div class="sub">Take: everyone plays their highest of</div>${suits('high')}<div class="sub">Give: Joker is the lowest of</div>${suits('low')}<button class="cancel">Cancel</button>`
+    :`<h3>Play the Joker</h3><div class="row"><button class="btn wide" data-m="high">Take it</button><button class="btn alt wide" data-m="low">Give it away</button></div><button class="cancel">Cancel</button>`,'joker');
+  d.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{selected=null;socket.emit('play',{cardId:id,mode:b.dataset.m,suit:b.dataset.s||undefined});closeSheet()});
+  d.querySelector('.cancel').onclick=()=>{selected=null;closeSheet();layoutHand(g.hand,g.legal)};
+}
+
+function sheetTable(g){
+  const pl=g.players;let rows='',start=0;
+  g.sets.forEach((len,si)=>{
+    for(let k=start;k<start+len;k++){const r=g.sheet[k];
+      rows+=r?`<tr><td class="n">${r.cards}${r.trump?SUIT[r.trump]:''}</td>${pl.map((_,i)=>{const ok=r.took[i]===r.bids[i];return `<td class="${ok?'ok':r.pts[i]<0?'bad':''}">${r.pts[i]}<small>${r.took[i]}/${r.bids[i]}</small></td>`}).join('')}</tr>`
+        :`<tr><td class="n">${g.deals[k]}</td>${pl.map(()=>'<td class="n">·</td>').join('')}</tr>`}
+    if(g.bonus[si]&&g.bonus[si].some(v=>v))rows+=`<tr class="bonus"><td>★</td>${g.bonus[si].map(v=>`<td>${v?'+'+v:''}</td>`).join('')}</tr>`;
+    start+=len});
+  return `<table><thead><tr><th></th>${pl.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${rows}<tr class="tot"><td>Σ</td>${g.totals.map(t=>`<td>${t}</td>`).join('')}</tr></tbody></table>`}
+function renderSheet(){
+  document.querySelector('.over')?.remove();
+  const d=document.createElement('div');d.className='over';
+  d.innerHTML=`<h2>Score sheet</h2><div class="scroll">${sheetTable(state.game)}</div><div style="padding-top:10px"><button class="btn wide" id="closeov">Back to the table</button></div>`;
+  document.body.append(d);d.querySelector('#closeov').onclick=()=>{showSheet=false;d.remove()};
+}
+function renderEnd(){
+  const s=state,g=s.game,host=s.hostId===s.youId;closeSheet();document.querySelector('.over')?.remove();
+  const order=g.players.map((p,i)=>({p,t:g.totals[i]})).sort((a,b)=>b.t-a.t);
+  app.innerHTML=`<h1 style="margin-top:20px">${g.winners.includes(s.youId)?'You win!':esc(g.players.find(p=>p.id===g.winners[0]).name)+' wins!'}</h1>
+  <div class="panel">${order.map((o,k)=>`<div class="row" style="justify-content:space-between;font:400 1.2rem var(--disp);margin:6px 0"><span>${k+1}. ${esc(o.p.name)}</span><span>${o.t}</span></div>`).join('')}
+    <div style="margin-top:14px" class="row"><button class="btn alt wide" id="sh">Score sheet</button>${host?'<button class="btn wide" id="again">Play again</button>':''}</div>
+    ${host?'':'<div class="hint">The host can start another game.</div>'}
+    <button class="cancel" id="leave">Leave room</button></div>`;
+  document.getElementById('sh').onclick=()=>{showSheet=true;renderSheet()};
+  const a=document.getElementById('again');if(a)a.onclick=()=>socket.emit('start');
+  document.getElementById('leave').onclick=()=>socket.emit('leave');
+}
+render();
+</script>
+</body>
+</html>

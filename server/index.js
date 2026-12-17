@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import * as G from './game.js';
 import { makeStore } from './store.js';
 import { mountAccounts, userFromCookie } from './accounts.js';
+import { mountJoker } from './jokerRooms.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -15,6 +16,7 @@ mountAccounts(app, store);
 app.use(express.static(path.join(__dirname, '..', 'public')));
 const http = createServer(app);
 const io = new Server(http);
+mountJoker(io); // Joker: its own rooms on the /joker namespace
 
 // code -> { code, hostId, players: [{ id, name, socketId, connected }], game }
 const rooms = new Map();

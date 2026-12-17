@@ -277,7 +277,7 @@ body{background:radial-gradient(ellipse 60% 55% at 8% 6%,#6c0508 0,transparent 7
 /* phones held upright: a turn-your-phone screen in the middle. Only while the page is really in front,
    so it never covers the app preview in the phone's recent-apps view */
 #rotp{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 45%,rgba(120,12,6,.93),rgba(30,2,2,.97));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-body.rotshow #rotp{display:flex}
+body.rotshow:not(.picking) #rotp{display:flex}
 #rotp .ph{width:74px;height:124px;border:6px solid #fff;border-radius:16px;position:relative;box-shadow:0 0 30px rgba(255,210,74,.55);animation:rotph 2.4s ease-in-out infinite}
 #rotp .ph::before{content:'';position:absolute;left:50%;top:6px;translate:-50% 0;width:22px;height:5px;border-radius:3px;background:#fff}
 #rotp .ph::after{content:'↻';position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;color:#ffd24a}
@@ -807,6 +807,7 @@ function render(){
   if(new URLSearchParams(location.search).has('compare'))return renderCompare();
   if(new URLSearchParams(location.search).has('cards'))return renderGallery();
   document.body.classList.toggle('tbl',!!(state&&state.game));
+  if(state)document.body.classList.remove('picking');
   if(!state||!state.game)document.body.style.setProperty('--glow','#f0433a');
   if(!state)return renderHome();
   if(!state.game)return renderLobby();
@@ -816,15 +817,16 @@ function render(){
 let homeView=urlRoom||new URLSearchParams(location.search).has('play')?'card':'pick',acct=null,board=null;
 {const q=new URLSearchParams(location.search);if(q.get('signin')==='failed')setTimeout(()=>toast('Sign-in did not work. Try again.'),300);
   if(q.has('play')||q.has('signin')){q.delete('play');q.delete('signin');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}}
-function renderHome(){if(homeView==='pick')return renderPicker();renderCardHome()}
+/* the game menu can be used upright: Joker plays upright, so no turn-your-phone screen there */
+function renderHome(){document.body.classList.toggle('picking',homeView==='pick');if(homeView==='pick')return renderPicker();renderCardHome()}
 function renderPicker(){
   app.innerHTML=`<h1>Lasha Night</h1>
   <div class="games">
     <button class="game" id="g-card" aria-label="Play Lasha Night"><div class="art">${HOMEFAN.map((c,i)=>`<img alt="" src="${faceURL(c)}" style="--r:${(i-1.5)*13}deg;--x:${(i-1.5)*34}px">`).join('')}</div><h2>Lasha Night</h2></button>
-    <button class="game" id="g-joker" aria-label="Joker, coming soon"><div class="art"><span class="jk" style="--r:-12deg;--x:-30px;--c:#e23b3b">★</span><span class="jk" style="--r:10deg;--x:30px;--c:#ffd24a">★</span></div><h2>Joker</h2></button>
+    <button class="game" id="g-joker" aria-label="Play Joker"><div class="art"><span class="jk" style="--r:-12deg;--x:-30px;--c:#e23b3b">★</span><span class="jk" style="--r:10deg;--x:30px;--c:#ffd24a">★</span></div><h2>Joker</h2></button>
   </div><div class="legal"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>`;
   document.getElementById('g-card').onclick=()=>{homeView='card';renderHome()};
-  const j=document.getElementById('g-joker');j.onclick=()=>{toast('Joker is coming soon');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake')};
+  document.getElementById('g-joker').onclick=()=>{location.href='/joker.html'};
 }
 const DISCORD_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>';
 const GOOGLE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.2 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.2 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg>';
